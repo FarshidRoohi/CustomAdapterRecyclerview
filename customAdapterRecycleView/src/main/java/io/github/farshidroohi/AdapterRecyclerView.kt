@@ -204,20 +204,13 @@ abstract class AdapterRecyclerView<T>(
 
     fun loadingState() {
 
-        var changed = false
-
-        if (items.isNotEmpty() && lastItemItemState != ItemState.LOADED) {
-            items.removeAt(items.lastIndex)
-            changed = true
+        if (!mustLoad) {
+            return
         }
 
         lastItemItemState = ItemState.LOADING
         items.add(null)
 
-        if (changed) {
-            notifyItemChanged(items.lastIndex)
-            return
-        }
         notifyItemInserted(items.lastIndex)
     }
 
